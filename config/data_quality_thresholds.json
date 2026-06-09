@@ -1,0 +1,82 @@
+{
+  "data_quality_thresholds": {
+    "sales": {
+      "normal_order_amount": {
+        "min": 0,
+        "max": 10000,
+        "outlier_above": 10000
+      },
+      "email_validation": {
+        "must_contain_at": true,
+        "must_contain_dot": true
+      },
+      "quantity_limits": {
+        "min": 0,
+        "max": 100
+      }
+    },
+    "hr": {
+      "salary_ranges": {
+        "minimum": 30000,
+        "maximum": 120000,
+        "outlier_below": 30000,
+        "outlier_above": 120000
+      },
+      "years_service_limits": {
+        "min": 0,
+        "max": 50
+      }
+    },
+    "iot": {
+      "temperature": {
+        "min_celsius": -40,
+        "max_celsius": 60,
+        "valid_range_description": "Operating range for typical facility sensor"
+      },
+      "humidity": {
+        "min_percent": 0,
+        "max_percent": 100,
+        "valid_range_description": "Relative humidity percentage"
+      },
+      "pressure": {
+        "min_hpa": 950,
+        "max_hpa": 1050,
+        "valid_range_description": "Standard atmospheric pressure range"
+      }
+    },
+    "financial": {
+      "normal_transaction": {
+        "min": 0,
+        "max": 100000,
+        "outlier_above": 100000
+      },
+      "category_rules": {
+        "auto_categorize": true,
+        "keywords": {
+          "utilities": ["internet", "electricity", "water", "gas"],
+          "travel": ["conference", "hotel", "flight", "airline"],
+          "supplies": ["office", "paper", "pen", "chair"],
+          "equipment": ["computer", "laptop", "monitor", "hardware"],
+          "consulting": ["consultant", "service", "professional"]
+        }
+      }
+    }
+  },
+  "data_quality_scoring": {
+    "completeness_weight": 0.4,
+    "consistency_weight": 0.3,
+    "uniqueness_weight": 0.2,
+    "validity_weight": 0.1,
+    "passing_score": 90,
+    "warning_score": 80,
+    "alert_score": 70
+  },
+  "processing_options": {
+    "remove_duplicates": true,
+    "impute_missing_values": true,
+    "standardize_formatting": true,
+    "add_quality_flags": true,
+    "add_metadata": true,
+    "log_transformations": true
+  }
+}

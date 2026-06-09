@@ -1,0 +1,21 @@
+OrderID,CustomerName,CustomerEmail,OrderDate,Amount,Product,Quantity,Status,Region,DuplicateFlag
+1001,john smith,john.smith@email.com,2024-01-15,1250.50,Laptop,1,Completed,North,
+1002,JANE DOE,jane@email.com,2024-01-16,3450.75,Monitor,2,Completed,South,
+1003,john smith,john.smith@email.com,2024-01-15,1250.50,Laptop,1,Completed,North,DUPLICATE
+1004,Mike Johnson,,2024-01-17,2100.00,Keyboard,3,Pending,East,
+1005,Sarah Williams,sarah.w@email.com,01/18/2024,950.25,Mouse,5,Completed,West,
+1006,sarah williams,SARAH.W@EMAIL.COM,2024-01-18,950.25,Mouse,5,Shipped,West,DUPLICATE
+1007,Robert Brown,robert@email,2024/01/19,5500.00,Monitor,1,Cancelled,,
+1008,Emily Davis,emily.davis@email.com,2024-01-20,2750.30,Laptop,1,Completed,North,
+1009,,alice@email.com,2024-01-21,1850.00,Keyboard,2,Pending,South,
+1010,David Wilson,david@example.com,2024-01-22,4200.00,Monitor,1,Completed,East,
+1011,David Wilson,david@example.com,2024-01-22,4200.00,Monitor,1,Completed,East,DUPLICATE
+1012,Lisa Martin,lisa@email.com,2024-01-23,750.99,Mouse,1,Completed,North,
+1013,james taylor, james@email.com,2024-01-24,2999.50,Laptop,1,Completed,South,
+1014,JAMES TAYLOR,james@email.com,01/24/2024,2999.50,Laptop,1,Completed,South,DUPLICATE
+1015,Rachel Green,rachel@email,2024-01-25,,Monitor,0,Shipped,West,
+1016,Tom Anderson,tom.anderson@email.com,2024-01-26,3150.00,Keyboard,4,Pending,North,
+1017,,tom.anderson@email.com,2024-01-26,3150.00,Keyboard,4,Pending,North,DUPLICATE
+1018,Paula Martinez,paula@email.com,2024-01-27,12500.00,Laptop,10,Completed,East,OUTLIER
+1019,Paula Martinez,paula@email.com,01-27-2024,500.00,Mouse,5,Completed,East,
+1020,Chris Lee,chris.lee@email,2024-01-28,1899.99,Monitor,1,Pending,,

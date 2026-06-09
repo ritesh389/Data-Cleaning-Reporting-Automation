@@ -1,0 +1,17 @@
+OrderID,CustomerName,CustomerEmail,OrderDate,Amount,Product,Quantity,Status,Region,IsValidEmail,IsOutlier,ProcessedDate
+1001,John Smith,john.smith@email.com,2024-01-15,1250.5,Laptop,1,Completed,North,True,False,2026-06-09 10:34:34.178082
+1002,Jane Doe,jane@email.com,2024-01-16,3450.75,Monitor,2,Completed,South,True,False,2026-06-09 10:34:34.178082
+1004,Mike Johnson,no-email@unknown.com,2024-01-17,2100.0,Keyboard,3,Pending,East,True,False,2026-06-09 10:34:34.178082
+1005,Sarah Williams,sarah.w@email.com,2024-01-18,950.25,Mouse,5,Completed,West,True,False,2026-06-09 10:34:34.178082
+1007,Robert Brown,robert@email,2024-01-19,5500.0,Monitor,1,Cancelled,Unassigned,False,False,2026-06-09 10:34:34.178082
+1008,Emily Davis,emily.davis@email.com,2024-01-20,2750.3,Laptop,1,Completed,North,True,False,2026-06-09 10:34:34.178082
+1009,Unknown Customer,alice@email.com,2024-01-21,1850.0,Keyboard,2,Pending,South,True,False,2026-06-09 10:34:34.178082
+1010,David Wilson,david@example.com,2024-01-22,4200.0,Monitor,1,Completed,East,True,False,2026-06-09 10:34:34.178082
+1012,Lisa Martin,lisa@email.com,2024-01-23,750.99,Mouse,1,Completed,North,True,False,2026-06-09 10:34:34.178082
+1013,James Taylor,james@email.com,2024-01-24,2999.5,Laptop,1,Completed,South,True,False,2026-06-09 10:34:34.178082
+1015,Rachel Green,rachel@email,2024-01-25,0.0,Monitor,0,Shipped,West,False,False,2026-06-09 10:34:34.178082
+1016,Tom Anderson,tom.anderson@email.com,2024-01-26,3150.0,Keyboard,4,Pending,North,True,False,2026-06-09 10:34:34.178082
+1017,Unknown Customer,tom.anderson@email.com,2024-01-26,3150.0,Keyboard,4,Pending,North,True,False,2026-06-09 10:34:34.178082
+1018,Paula Martinez,paula@email.com,2024-01-27,12500.0,Laptop,10,Completed,East,True,True,2026-06-09 10:34:34.178082
+1019,Paula Martinez,paula@email.com,2024-01-27,500.0,Mouse,5,Completed,East,True,False,2026-06-09 10:34:34.178082
+1020,Chris Lee,chris.lee@email,2024-01-28,1899.99,Monitor,1,Pending,Unassigned,True,False,2026-06-09 10:34:34.178082

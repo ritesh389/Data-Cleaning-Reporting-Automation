@@ -1,0 +1,21 @@
+SensorID,Location,Timestamp,Temperature,Humidity,Pressure,Status,AlertFlag
+S001,Warehouse_A,2024-01-15 08:00:00,22.5,45.2,1013.25,Online,
+S002,Warehouse_B,2024-01-15 08:00:00,18.9,52.1,1012.80,Online,
+S001,Warehouse_A,2024-01-15 08:00:00,22.5,45.2,1013.25,Online,
+S003,Warehouse_C,,25.3,48.0,1011.50,Online,
+S004,Warehouse_D,2024-01-15 09:00:00,,55.8,1013.00,Online,
+S002,Warehouse_B,01/15/2024 09:00,18.9,52.1,1012.80,Online,
+S005,Warehouse_E,2024-01-15 09:00:00,20.1,49.5,1013.10,Offline,
+S001,Warehouse_A,2024-01-15 09:00:00,22.7,45.5,1013.30,Online,
+S006,Warehouse_F,2024-01-15 09:00:00,95.2,15.0,1013.50,Online,OUTLIER
+S007,Warehouse_G,2024-01-15 09:00:00,21.5,,1012.90,Online,
+S003,Warehouse_C,2024-01-15 09:30:00,25.5,48.2,1011.60,Online,
+S008,,2024-01-15 09:30:00,23.1,46.5,1013.20,Online,
+S004,Warehouse_D,2024-01-15 09:30:00,26.2,55.8,1013.00,Online,
+S009,Warehouse_H,2024-01-15 10:00:00,19.8,51.2,,Online,
+S002,Warehouse_B,2024-01-15 10:00:00,18.5,52.5,1012.75,Online,
+S010,Warehouse_I,2024-01-15 10:00:00,-50.0,75.0,1025.00,Offline,OUTLIER
+S001,Warehouse_A,2024-01-15 10:00:00,22.6,45.3,1013.28,Online,
+S005,Warehouse_E,01-15-2024 10:00:00,20.3,49.8,1013.15,Offline,
+S011,Warehouse_J,2024-01-15 10:30:00,21.9,47.1,1012.95,Online,
+S003,Warehouse_C,2024-01-15 10:30:00,25.7,48.5,1011.65,Online,

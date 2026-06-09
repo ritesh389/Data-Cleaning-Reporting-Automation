@@ -1,0 +1,16 @@
+EmployeeID,FullName,Department,Salary,HireDate,Email,Status,PhoneNumber,Manager,SalaryOutlier,YearsOfService,ProcessedDate
+E001,John Smith,Sales,65000.0,2020-03-15,john.smith@company.com,Active,5550101,Sarah Williams,False,6.2,2026-06-09 10:34:34.226635
+E002,Jane Doe,Engineering,85000.0,2019-07-22,jane.doe@company.com,Active,5550102,Mike Johnson,False,6.9,2026-06-09 10:34:34.226635
+E004,Mike Johnson,Engineering,90000.0,2018-01-10,e004@company.com,Active,5550103,Robert Brown,False,8.4,2026-06-09 10:34:34.226635
+E005,Sarah Williams,Sales,81333.33333333333,2015-06-05,sarah.williams@company.com,Active,5550104,Unassigned,False,11.0,2026-06-09 10:34:34.226635
+E007,Robert Brown,Marketing,75000.0,2017-11-20,robert@company.com,Inactive,,Manager,False,8.6,2026-06-09 10:34:34.226635
+E008,Emily Davis,Operations,55000.0,2021-09-18,emily.davis@company.com,Active,5550105,John Smith,False,4.7,2026-06-09 10:34:34.226635
+E009,Unknown Employee,Sales,72000.0,2020-05-12,alice@company.com,Active,5550106,Sarah Williams,False,6.1,2026-06-09 10:34:34.226635
+E010,David Wilson,Engineering,95000.0,2016-02-14,david.wilson@company.com,Active,5550107,Mike Johnson,False,10.3,2026-06-09 10:34:34.226635
+E012,Lisa Martin,Hr,60000.0,2022-01-30,lisa.martin@company.com,Active,5550108,Sarah Williams,False,4.4,2026-06-09 10:34:34.226635
+E013,James Taylor,Sales,71000.0,2020-08-09,james@company.com,Active,5550109,Sarah Williams,False,5.8,2026-06-09 10:34:34.226635
+E015,Rachel Green,Operations,55000.0,2021-03-25,rachel@company.com,Active,5550110,John Smith,False,5.2,2026-06-09 10:34:34.226635
+E016,Tom Anderson,Engineering,88000.0,2019-11-15,tom.anderson@company.com,Active,5550111,Mike Johnson,False,6.6,2026-06-09 10:34:34.226635
+E017,Unknown Employee,Engineering,88000.0,2019-11-15,tom.anderson@company.com,Active,5550112,Mike Johnson,False,6.6,2026-06-09 10:34:34.226635
+E018,Paula Martinez,Sales,150000.0,2010-02-01,paula@company.com,Active,5550113,Manager,True,16.4,2026-06-09 10:34:34.226635
+E020,Chris Lee,Marketing,75000.0,2022-06-20,chris.lee@company.com,OnLeave,5550114,Robert Brown,False,4.0,2026-06-09 10:34:34.226635

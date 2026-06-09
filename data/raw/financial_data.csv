@@ -1,0 +1,21 @@
+TransactionID,Date,Amount,Category,Description,Account,Status,PaymentMethod
+TXN001,2024-01-15,1250.50,Office Supplies,Printer paper and toner,ACC-001,Completed,Credit Card
+TXN002,2024-01-16,3450.75,Software License,Annual SaaS subscription,ACC-002,Completed,Bank Transfer
+TXN003,2024-01-15,1250.50,Office Supplies,Printer paper and toner,ACC-001,Completed,Credit Card
+TXN004,2024-01-17,2100.00,,Internet service bill,ACC-001,Pending,Auto-Pay
+TXN005,2024-01-18,950.25,Utilities,Electricity payment Q1,ACC-003,Completed,Check
+TXN006,01/18/2024,950.25,Utilities,Electricity payment Q1,ACC-003,Completed,Check
+TXN007,2024/01/19,5500.00,Equipment,Computer hardware purchase,ACC-002,,Wire Transfer
+TXN008,2024-01-20,2750.30,Consulting,Professional services,ACC-001,Completed,Credit Card
+TXN009,2024-01-21,,Supplies,Office chair replacement,ACC-003,Pending,Purchase Order
+TXN010,2024-01-22,4200.00,Travel,Conference registration,ACC-002,Completed,Credit Card
+TXN011,2024-01-22,4200.00,Travel,Conference registration,ACC-002,Completed,Credit Card
+TXN012,2024-01-23,750.99,Meals,Team lunch meeting,ACC-001,Completed,Corporate Card
+TXN013,2024-01-24,2999.50,Software License,Development tools,ACC-002,Completed,Credit Card
+TXN014,01/24/2024,2999.50,Software License,Development tools,ACC-002,Completed,Credit Card
+TXN015,2024-01-25,,Office Supplies,Desk organizers,ACC-001,Pending,Purchase Order
+TXN016,2024-01-26,3150.00,Equipment,Laptop purchase,ACC-002,Pending,Wire Transfer
+TXN017,2024-01-26,3150.00,Equipment,Laptop purchase,ACC-002,Pending,Wire Transfer
+TXN018,2024-01-27,125000.00,Equipment,Bulk server purchase,ACC-002,Completed,Wire Transfer
+TXN019,2024-01-27,500.00,Office Supplies,Stationary supplies,ACC-001,Completed,Credit Card
+TXN020,2024-01-28,1899.99,Travel,,ACC-003,Pending,Bank Transfer

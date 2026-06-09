@@ -1,0 +1,198 @@
+2026-06-06 10:12:52,147 - INFO - Starting SALES data cleaning...
+2026-06-06 10:12:52,154 - INFO - Loaded 20 sales records
+2026-06-06 10:12:52,207 - INFO - Removed 0 duplicate records
+2026-06-06 10:12:52,220 - INFO - Sales data cleaning complete. Final: 20 records
+2026-06-06 10:12:52,228 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\sales_data_cleaned.csv
+2026-06-06 10:12:52,259 - INFO - Starting HR data cleaning...
+2026-06-06 10:12:52,261 - INFO - Loaded 20 employee records
+2026-06-06 10:12:52,296 - INFO - Removed 0 duplicate records
+2026-06-06 10:12:52,305 - ERROR - Error during processing: time data "06/05/2015" doesn't match format "%Y-%m-%d". You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+Traceback (most recent call last):
+  File "C:\Users\rites\OneDrive\Desktop\project\p4\run_all_cleaning.py", line 295, in main
+    df_cleaned[dataset_name] = clean_func()
+                               ~~~~~~~~~~^^
+  File "C:\Users\rites\OneDrive\Desktop\project\p4\run_all_cleaning.py", line 148, in clean_hr_data
+    df['YearsOfService'] = (pd.Timestamp.now() - pd.to_datetime(df['HireDate'])).dt.days / 365.25
+                                                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\rites\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\tools\datetimes.py", line 1040, in to_datetime
+    values = convert_listlike(arg._values, format)
+  File "C:\Users\rites\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\tools\datetimes.py", line 435, in _convert_listlike_datetimes
+    return _array_strptime_with_fallback(arg, name, utc, format, exact, errors)
+  File "C:\Users\rites\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\tools\datetimes.py", line 470, in _array_strptime_with_fallback
+    result, tz_out = array_strptime(arg, fmt, exact=exact, errors=errors, utc=utc)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/tslibs/strptime.pyx", line 563, in pandas._libs.tslibs.strptime.array_strptime
+  File "pandas/_libs/tslibs/strptime.pyx", line 511, in pandas._libs.tslibs.strptime.array_strptime
+  File "pandas/_libs/tslibs/strptime.pyx", line 617, in pandas._libs.tslibs.strptime._parse_with_format
+ValueError: time data "06/05/2015" doesn't match format "%Y-%m-%d". You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+2026-06-06 10:13:38,323 - INFO - Starting SALES data cleaning...
+2026-06-06 10:13:38,326 - INFO - Loaded 20 sales records
+2026-06-06 10:13:38,340 - INFO - Removed 0 duplicate records
+2026-06-06 10:13:38,345 - INFO - Sales data cleaning complete. Final: 20 records
+2026-06-06 10:13:38,351 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\sales_data_cleaned.csv
+2026-06-06 10:13:38,358 - INFO - Starting HR data cleaning...
+2026-06-06 10:13:38,362 - INFO - Loaded 20 employee records
+2026-06-06 10:13:38,382 - INFO - Removed 0 duplicate records
+2026-06-06 10:13:38,391 - INFO - HR data cleaning complete. Final: 20 records
+2026-06-06 10:13:38,395 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\hr_data_cleaned.csv
+2026-06-06 10:13:38,419 - INFO - Starting IOT sensor data cleaning...
+2026-06-06 10:13:38,423 - INFO - Loaded 20 sensor readings
+2026-06-06 10:13:38,432 - INFO - Removed 1 duplicate readings
+2026-06-06 10:13:38,436 - INFO - IoT data cleaning complete. Final: 19 readings
+2026-06-06 10:13:38,443 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\iot_sensor_data_cleaned.csv
+2026-06-06 10:13:38,464 - INFO - Starting FINANCIAL data cleaning...
+2026-06-06 10:13:38,466 - INFO - Loaded 20 transactions
+2026-06-06 10:13:38,473 - INFO - Removed 0 duplicate records
+2026-06-06 10:13:38,476 - INFO - Financial data cleaning complete. Final: 20 records
+2026-06-06 10:13:38,479 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\financial_data_cleaned.csv
+2026-06-06 10:13:38,485 - ERROR - Error during processing: Object of type int64 is not JSON serializable
+Traceback (most recent call last):
+  File "C:\Users\rites\OneDrive\Desktop\project\p4\run_all_cleaning.py", line 324, in main
+    json.dump(quality_report.metrics, f, indent=2)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rites\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Users\rites\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 433, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\rites\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\rites\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\rites\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 440, in _iterencode
+    o = _default(o)
+  File "C:\Users\rites\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable
+2026-06-06 10:14:07,647 - INFO - Starting SALES data cleaning...
+2026-06-06 10:14:07,649 - INFO - Loaded 20 sales records
+2026-06-06 10:14:07,657 - INFO - Removed 0 duplicate records
+2026-06-06 10:14:07,661 - INFO - Sales data cleaning complete. Final: 20 records
+2026-06-06 10:14:07,664 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\sales_data_cleaned.csv
+2026-06-06 10:14:07,669 - INFO - Starting HR data cleaning...
+2026-06-06 10:14:07,671 - INFO - Loaded 20 employee records
+2026-06-06 10:14:07,682 - INFO - Removed 0 duplicate records
+2026-06-06 10:14:07,688 - INFO - HR data cleaning complete. Final: 20 records
+2026-06-06 10:14:07,690 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\hr_data_cleaned.csv
+2026-06-06 10:14:07,694 - INFO - Starting IOT sensor data cleaning...
+2026-06-06 10:14:07,698 - INFO - Loaded 20 sensor readings
+2026-06-06 10:14:07,706 - INFO - Removed 1 duplicate readings
+2026-06-06 10:14:07,709 - INFO - IoT data cleaning complete. Final: 19 readings
+2026-06-06 10:14:07,714 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\iot_sensor_data_cleaned.csv
+2026-06-06 10:14:07,719 - INFO - Starting FINANCIAL data cleaning...
+2026-06-06 10:14:07,722 - INFO - Loaded 20 transactions
+2026-06-06 10:14:07,725 - INFO - Removed 0 duplicate records
+2026-06-06 10:14:07,729 - INFO - Financial data cleaning complete. Final: 20 records
+2026-06-06 10:14:07,731 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\financial_data_cleaned.csv
+2026-06-06 10:14:07,738 - INFO - Metrics saved to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\data_quality_metrics.json
+2026-06-07 11:00:56,107 - INFO - Starting SALES data cleaning...
+2026-06-07 11:00:56,109 - INFO - Loaded 20 sales records
+2026-06-07 11:00:56,125 - INFO - Removed 0 duplicate records
+2026-06-07 11:00:56,133 - INFO - Sales data cleaning complete. Final: 20 records
+2026-06-07 11:00:56,142 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\sales_data_cleaned.csv
+2026-06-07 11:00:56,151 - INFO - Starting HR data cleaning...
+2026-06-07 11:00:56,154 - INFO - Loaded 20 employee records
+2026-06-07 11:00:56,173 - INFO - Removed 0 duplicate records
+2026-06-07 11:00:56,180 - INFO - HR data cleaning complete. Final: 20 records
+2026-06-07 11:00:56,184 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\hr_data_cleaned.csv
+2026-06-07 11:00:56,188 - INFO - Starting IOT sensor data cleaning...
+2026-06-07 11:00:56,190 - INFO - Loaded 20 sensor readings
+2026-06-07 11:00:56,200 - INFO - Removed 1 duplicate readings
+2026-06-07 11:00:56,202 - INFO - IoT data cleaning complete. Final: 19 readings
+2026-06-07 11:00:56,205 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\iot_sensor_data_cleaned.csv
+2026-06-07 11:00:56,210 - INFO - Starting FINANCIAL data cleaning...
+2026-06-07 11:00:56,212 - INFO - Loaded 20 transactions
+2026-06-07 11:00:56,216 - INFO - Removed 0 duplicate records
+2026-06-07 11:00:56,218 - INFO - Financial data cleaning complete. Final: 20 records
+2026-06-07 11:00:56,221 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\financial_data_cleaned.csv
+2026-06-07 11:01:58,834 - INFO - Starting SALES data cleaning...
+2026-06-07 11:01:58,836 - INFO - Loaded 20 sales records
+2026-06-07 11:01:58,861 - INFO - Removed 4 duplicate records
+2026-06-07 11:01:58,864 - INFO - Sales data cleaning complete. Final: 16 records
+2026-06-07 11:01:58,869 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\sales_data_cleaned.csv
+2026-06-07 11:01:58,873 - INFO - Starting HR data cleaning...
+2026-06-07 11:01:58,874 - INFO - Loaded 20 employee records
+2026-06-07 11:01:58,884 - INFO - Removed 5 duplicate records
+2026-06-07 11:01:58,887 - INFO - HR data cleaning complete. Final: 15 records
+2026-06-07 11:01:58,889 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\hr_data_cleaned.csv
+2026-06-07 11:01:58,892 - INFO - Starting IOT sensor data cleaning...
+2026-06-07 11:01:58,894 - INFO - Loaded 20 sensor readings
+2026-06-07 11:01:58,899 - INFO - Removed 1 duplicate readings
+2026-06-07 11:01:58,901 - INFO - IoT data cleaning complete. Final: 19 readings
+2026-06-07 11:01:58,903 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\iot_sensor_data_cleaned.csv
+2026-06-07 11:01:58,909 - INFO - Starting FINANCIAL data cleaning...
+2026-06-07 11:01:58,912 - INFO - Loaded 20 transactions
+2026-06-07 11:01:58,916 - INFO - Removed 5 duplicate records
+2026-06-07 11:01:58,919 - INFO - Financial data cleaning complete. Final: 15 records
+2026-06-07 11:01:58,922 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\financial_data_cleaned.csv
+2026-06-07 11:01:58,927 - INFO - Metrics saved to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\data_quality_metrics.json
+2026-06-09 10:13:23,514 - INFO - Starting SALES data cleaning...
+2026-06-09 10:13:23,517 - INFO - Loaded 20 sales records
+2026-06-09 10:13:23,532 - INFO - Removed 4 duplicate records
+2026-06-09 10:13:23,537 - INFO - Sales data cleaning complete. Final: 16 records
+2026-06-09 10:13:23,548 - INFO - Saved cleaned data to: c:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\sales_data_cleaned.csv
+2026-06-09 10:13:23,568 - INFO - Starting HR data cleaning...
+2026-06-09 10:13:23,580 - INFO - Loaded 20 employee records
+2026-06-09 10:13:23,618 - INFO - Removed 5 duplicate records
+2026-06-09 10:13:23,632 - INFO - HR data cleaning complete. Final: 15 records
+2026-06-09 10:13:23,637 - INFO - Saved cleaned data to: c:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\hr_data_cleaned.csv
+2026-06-09 10:13:23,651 - INFO - Starting IOT sensor data cleaning...
+2026-06-09 10:13:23,654 - INFO - Loaded 20 sensor readings
+2026-06-09 10:13:23,671 - INFO - Removed 1 duplicate readings
+2026-06-09 10:13:23,682 - INFO - IoT data cleaning complete. Final: 19 readings
+2026-06-09 10:13:23,687 - INFO - Saved cleaned data to: c:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\iot_sensor_data_cleaned.csv
+2026-06-09 10:13:23,700 - INFO - Starting FINANCIAL data cleaning...
+2026-06-09 10:13:23,703 - INFO - Loaded 20 transactions
+2026-06-09 10:13:23,717 - INFO - Removed 5 duplicate records
+2026-06-09 10:13:23,720 - INFO - Financial data cleaning complete. Final: 15 records
+2026-06-09 10:13:23,733 - INFO - Saved cleaned data to: c:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\financial_data_cleaned.csv
+2026-06-09 10:13:23,746 - INFO - Metrics saved to: c:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\data_quality_metrics.json
+2026-06-09 10:19:30,811 - INFO - Starting SALES data cleaning...
+2026-06-09 10:19:30,813 - INFO - Loaded 20 sales records
+2026-06-09 10:19:30,823 - INFO - Removed 4 duplicate records
+2026-06-09 10:19:30,825 - INFO - Sales data cleaning complete. Final: 16 records
+2026-06-09 10:19:30,828 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\sales_data_cleaned.csv
+2026-06-09 10:19:30,834 - INFO - Starting HR data cleaning...
+2026-06-09 10:19:30,836 - INFO - Loaded 20 employee records
+2026-06-09 10:19:30,845 - INFO - Removed 5 duplicate records
+2026-06-09 10:19:30,847 - INFO - HR data cleaning complete. Final: 15 records
+2026-06-09 10:19:30,850 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\hr_data_cleaned.csv
+2026-06-09 10:19:30,854 - INFO - Starting IOT sensor data cleaning...
+2026-06-09 10:19:30,855 - INFO - Loaded 20 sensor readings
+2026-06-09 10:19:30,860 - INFO - Removed 1 duplicate readings
+2026-06-09 10:19:30,862 - INFO - IoT data cleaning complete. Final: 19 readings
+2026-06-09 10:19:30,864 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\iot_sensor_data_cleaned.csv
+2026-06-09 10:19:30,869 - INFO - Starting FINANCIAL data cleaning...
+2026-06-09 10:19:30,870 - INFO - Loaded 20 transactions
+2026-06-09 10:19:30,875 - INFO - Removed 5 duplicate records
+2026-06-09 10:19:30,877 - INFO - Financial data cleaning complete. Final: 15 records
+2026-06-09 10:19:30,879 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\financial_data_cleaned.csv
+2026-06-09 10:19:30,886 - INFO - Metrics saved to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\data_quality_metrics.json
+2026-06-09 10:22:38,874 - INFO - Starting SALES data cleaning...
+2026-06-09 10:22:38,876 - INFO - Loaded 20 sales records
+2026-06-09 10:22:38,888 - INFO - Removed 4 duplicate records
+2026-06-09 10:22:38,892 - INFO - Sales data cleaning complete. Final: 16 records
+2026-06-09 10:22:38,896 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\sales_data_cleaned.csv
+2026-06-09 10:22:38,900 - INFO - Starting HR data cleaning...
+2026-06-09 10:22:38,903 - INFO - Loaded 20 employee records
+2026-06-09 10:22:38,915 - INFO - Removed 5 duplicate records
+2026-06-09 10:22:38,918 - INFO - HR data cleaning complete. Final: 15 records
+2026-06-09 10:22:38,923 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\hr_data_cleaned.csv
+2026-06-09 10:22:38,926 - INFO - Starting IOT sensor data cleaning...
+2026-06-09 10:22:38,928 - INFO - Loaded 20 sensor readings
+2026-06-09 10:22:38,933 - INFO - Removed 1 duplicate readings
+2026-06-09 10:22:38,936 - INFO - IoT data cleaning complete. Final: 19 readings
+2026-06-09 10:22:38,939 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\iot_sensor_data_cleaned.csv
+2026-06-09 10:22:38,944 - INFO - Starting FINANCIAL data cleaning...
+2026-06-09 10:22:38,946 - INFO - Loaded 20 transactions
+2026-06-09 10:22:38,950 - INFO - Removed 5 duplicate records
+2026-06-09 10:22:38,957 - INFO - Financial data cleaning complete. Final: 15 records
+2026-06-09 10:22:38,961 - INFO - Saved cleaned data to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\financial_data_cleaned.csv
+2026-06-09 10:22:38,975 - INFO - Metrics saved to: C:\Users\rites\OneDrive\Desktop\project\p4\data\cleaned\data_quality_metrics.json

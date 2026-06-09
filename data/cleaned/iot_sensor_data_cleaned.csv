@@ -1,0 +1,20 @@
+SensorID,Location,Timestamp,Temperature,Humidity,Pressure,Status,AlertFlag,TemperatureOutlier,HumidityOutlier,PressureOutlier,AnomalyDetected,DataQuality,ProcessedDate
+S001,Warehouse_A,2024-01-15 08:00:00,22.5,45.2,1013.25,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S002,Warehouse_B,2024-01-15 08:00:00,18.9,52.1,1012.8,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S003,Warehouse_C,,25.3,48.0,1011.5,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S004,Warehouse_D,2024-01-15 09:00:00,,55.8,1013.0,Online,,False,False,False,False,Incomplete,2026-06-09 10:34:34.262441
+S002,Warehouse_B,,18.9,52.1,1012.8,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S005,Warehouse_E,2024-01-15 09:00:00,20.1,49.5,1013.1,Offline,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S001,Warehouse_A,2024-01-15 09:00:00,22.7,45.5,1013.3,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S006,Warehouse_F,2024-01-15 09:00:00,95.2,15.0,1013.5,Online,OUTLIER,True,False,False,True,Anomaly,2026-06-09 10:34:34.262441
+S007,Warehouse_G,2024-01-15 09:00:00,21.5,,1012.9,Online,,False,False,False,False,Incomplete,2026-06-09 10:34:34.262441
+S003,Warehouse_C,2024-01-15 09:30:00,25.5,48.2,1011.6,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S008,Unknown Location,2024-01-15 09:30:00,23.1,46.5,1013.2,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S004,Warehouse_D,2024-01-15 09:30:00,26.2,55.8,1013.0,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S009,Warehouse_H,2024-01-15 10:00:00,19.8,51.2,,Online,,False,False,False,False,Incomplete,2026-06-09 10:34:34.262441
+S002,Warehouse_B,2024-01-15 10:00:00,18.5,52.5,1012.75,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S010,Warehouse_I,2024-01-15 10:00:00,-50.0,75.0,1025.0,Offline,OUTLIER,True,False,False,True,Anomaly,2026-06-09 10:34:34.262441
+S001,Warehouse_A,2024-01-15 10:00:00,22.6,45.3,1013.28,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S005,Warehouse_E,,20.3,49.8,1013.15,Offline,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S011,Warehouse_J,2024-01-15 10:30:00,21.9,47.1,1012.95,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441
+S003,Warehouse_C,2024-01-15 10:30:00,25.7,48.5,1011.65,Online,,False,False,False,False,Valid,2026-06-09 10:34:34.262441

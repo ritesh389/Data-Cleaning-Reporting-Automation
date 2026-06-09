@@ -1,0 +1,16 @@
+TransactionID,Date,Amount,Category,Description,Account,Status,PaymentMethod,AmountOutlier,TransactionType,ProcessedDate
+TXN001,2024-01-15,1250.5,Office Supplies,Printer paper and toner,ACC-001,Completed,Credit Card,False,Medium Value,2026-06-09 10:34:34.287214
+TXN002,2024-01-16,3450.75,Software License,Annual SaaS subscription,ACC-002,Completed,Bank Transfer,False,Medium Value,2026-06-09 10:34:34.287214
+TXN004,2024-01-17,2100.0,Utilities,Internet service bill,ACC-001,Pending,Auto-Pay,False,Medium Value,2026-06-09 10:34:34.287214
+TXN005,2024-01-18,950.25,Utilities,Electricity payment Q1,ACC-003,Completed,Check,False,Low Value,2026-06-09 10:34:34.287214
+TXN007,2024-01-19,5500.0,Equipment,Computer hardware purchase,ACC-002,Unknown,Wire Transfer,False,High Value,2026-06-09 10:34:34.287214
+TXN008,2024-01-20,2750.3,Consulting,Professional services,ACC-001,Completed,Credit Card,False,Medium Value,2026-06-09 10:34:34.287214
+TXN009,2024-01-21,0.0,Supplies,Office chair replacement,ACC-003,Pending,Purchase Order,False,Low Value,2026-06-09 10:34:34.287214
+TXN010,2024-01-22,4200.0,Travel,Conference registration,ACC-002,Completed,Credit Card,False,Medium Value,2026-06-09 10:34:34.287214
+TXN012,2024-01-23,750.99,Meals,Team lunch meeting,ACC-001,Completed,Corporate Card,False,Low Value,2026-06-09 10:34:34.287214
+TXN013,2024-01-24,2999.5,Software License,Development tools,ACC-002,Completed,Credit Card,False,Medium Value,2026-06-09 10:34:34.287214
+TXN015,2024-01-25,0.0,Office Supplies,Desk organizers,ACC-001,Pending,Purchase Order,False,Low Value,2026-06-09 10:34:34.287214
+TXN016,2024-01-26,3150.0,Equipment,Laptop purchase,ACC-002,Pending,Wire Transfer,False,Medium Value,2026-06-09 10:34:34.287214
+TXN018,2024-01-27,125000.0,Equipment,Bulk server purchase,ACC-002,Completed,Wire Transfer,True,High Value,2026-06-09 10:34:34.287214
+TXN019,2024-01-27,500.0,Office Supplies,Stationary supplies,ACC-001,Completed,Credit Card,False,Low Value,2026-06-09 10:34:34.287214
+TXN020,2024-01-28,1899.99,Travel,No description provided,ACC-003,Pending,Bank Transfer,False,Medium Value,2026-06-09 10:34:34.287214

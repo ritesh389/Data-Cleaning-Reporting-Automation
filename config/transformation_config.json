@@ -1,0 +1,267 @@
+{
+  "transformation_rules": {
+    "sales": {
+      "source_file": "data/raw/sales_data.csv",
+      "output_file": "data/cleaned/sales_data_cleaned.csv",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "cleanup_steps": [
+        {
+          "step": 1,
+          "name": "Load and promote headers",
+          "action": "table_operation",
+          "description": "Load CSV and convert first row to headers"
+        },
+        {
+          "step": 2,
+          "name": "Type conversion",
+          "action": "type_conversion",
+          "columns": {
+            "OrderID": "int64",
+            "CustomerName": "text",
+            "CustomerEmail": "text",
+            "OrderDate": "date",
+            "Amount": "decimal",
+            "Product": "text",
+            "Quantity": "int64",
+            "Status": "text",
+            "Region": "text"
+          }
+        },
+        {
+          "step": 3,
+          "name": "Handle missing values",
+          "action": "imputation",
+          "fields": {
+            "CustomerName": {"method": "constant_value", "value": "Unknown Customer"},
+            "CustomerEmail": {"method": "constant_value", "value": "no-email@unknown.com"},
+            "Region": {"method": "constant_value", "value": "Unassigned"},
+            "Amount": {"method": "constant_value", "value": 0}
+          }
+        },
+        {
+          "step": 4,
+          "name": "Standardize formatting",
+          "action": "text_transformation",
+          "fields": {
+            "CustomerName": ["trim", "proper_case"],
+            "CustomerEmail": ["trim", "lowercase"],
+            "Region": ["trim", "proper_case"],
+            "Product": ["trim"]
+          }
+        },
+        {
+          "step": 5,
+          "name": "Duplicate removal",
+          "action": "deduplication",
+          "duplicate_key": ["OrderID", "CustomerName", "OrderDate", "Amount"],
+          "keep_first": true
+        },
+        {
+          "step": 6,
+          "name": "Add quality flags",
+          "action": "flag_creation",
+          "flags": {
+            "IsValidEmail": "contains('@') AND contains('.')",
+            "IsOutlier": "Amount > 10000"
+          }
+        }
+      ]
+    },
+    "hr": {
+      "source_file": "data/raw/hr_data.csv",
+      "output_file": "data/cleaned/hr_data_cleaned.csv",
+      "cleanup_steps": [
+        {
+          "step": 1,
+          "name": "Load and promote headers",
+          "action": "table_operation"
+        },
+        {
+          "step": 2,
+          "name": "Type conversion",
+          "action": "type_conversion",
+          "columns": {
+            "EmployeeID": "text",
+            "FullName": "text",
+            "Department": "text",
+            "Salary": "decimal",
+            "HireDate": "date",
+            "Email": "text",
+            "Status": "text",
+            "PhoneNumber": "text",
+            "Manager": "text"
+          }
+        },
+        {
+          "step": 3,
+          "name": "Handle missing values",
+          "action": "imputation",
+          "fields": {
+            "Salary": {"method": "statistical", "statistic": "mean", "group_by": "Department"},
+            "Email": {"method": "formula", "value": "EmployeeID + '@company.com'"},
+            "Manager": {"method": "constant_value", "value": "Unassigned"}
+          }
+        },
+        {
+          "step": 4,
+          "name": "Standardize formatting",
+          "action": "text_transformation",
+          "fields": {
+            "FullName": ["trim", "proper_case"],
+            "Department": ["trim", "proper_case"],
+            "Email": ["trim", "lowercase"],
+            "PhoneNumber": ["trim", "remove_special_chars"]
+          }
+        },
+        {
+          "step": 5,
+          "name": "Duplicate removal",
+          "action": "deduplication",
+          "duplicate_key": ["EmployeeID"],
+          "keep_first": true
+        },
+        {
+          "step": 6,
+          "name": "Add quality flags",
+          "action": "flag_creation",
+          "flags": {
+            "SalaryOutlier": "Salary < 30000 OR Salary > 120000",
+            "YearsOfService": "DATEDIFF(HireDate, TODAY()) / 365.25"
+          }
+        }
+      ]
+    },
+    "iot": {
+      "source_file": "data/raw/iot_sensor_data.csv",
+      "output_file": "data/cleaned/iot_sensor_data_cleaned.csv",
+      "cleanup_steps": [
+        {
+          "step": 1,
+          "name": "Load and promote headers",
+          "action": "table_operation"
+        },
+        {
+          "step": 2,
+          "name": "Type conversion",
+          "action": "type_conversion",
+          "columns": {
+            "SensorID": "text",
+            "Location": "text",
+            "Timestamp": "datetime",
+            "Temperature": "decimal",
+            "Humidity": "decimal",
+            "Pressure": "decimal",
+            "Status": "text",
+            "AlertFlag": "text"
+          }
+        },
+        {
+          "step": 3,
+          "name": "Handle missing values",
+          "action": "flagging",
+          "description": "Flag missing sensor readings for manual review (no imputation)"
+        },
+        {
+          "step": 4,
+          "name": "Outlier detection",
+          "action": "anomaly_detection",
+          "rules": {
+            "TemperatureOutlier": "Temperature < -40 OR Temperature > 60",
+            "HumidityOutlier": "Humidity < 0 OR Humidity > 100",
+            "PressureOutlier": "Pressure < 950 OR Pressure > 1050",
+            "AnomalyDetected": "TemperatureOutlier OR HumidityOutlier OR PressureOutlier"
+          }
+        },
+        {
+          "step": 5,
+          "name": "Duplicate removal",
+          "action": "deduplication",
+          "duplicate_key": ["SensorID", "Location", "Timestamp"],
+          "keep_first": true
+        }
+      ]
+    },
+    "financial": {
+      "source_file": "data/raw/financial_data.csv",
+      "output_file": "data/cleaned/financial_data_cleaned.csv",
+      "cleanup_steps": [
+        {
+          "step": 1,
+          "name": "Load and promote headers",
+          "action": "table_operation"
+        },
+        {
+          "step": 2,
+          "name": "Type conversion",
+          "action": "type_conversion",
+          "columns": {
+            "TransactionID": "text",
+            "Date": "date",
+            "Amount": "decimal",
+            "Category": "text",
+            "Description": "text",
+            "Account": "text",
+            "Status": "text",
+            "PaymentMethod": "text"
+          }
+        },
+        {
+          "step": 3,
+          "name": "Auto-categorization",
+          "action": "categorization",
+          "keywords": {
+            "Utilities": ["internet", "electricity", "water", "gas"],
+            "Travel": ["conference", "hotel", "flight"],
+            "Supplies": ["office", "paper", "chair"],
+            "Equipment": ["computer", "laptop", "monitor"],
+            "Consulting": ["consultant", "service"]
+          }
+        },
+        {
+          "step": 4,
+          "name": "Handle missing values",
+          "action": "imputation",
+          "fields": {
+            "Description": {"method": "constant_value", "value": "No description provided"},
+            "Status": {"method": "constant_value", "value": "Unknown"}
+          }
+        },
+        {
+          "step": 5,
+          "name": "Duplicate removal",
+          "action": "deduplication",
+          "duplicate_key": ["TransactionID"],
+          "keep_first": true
+        },
+        {
+          "step": 6,
+          "name": "Add flags",
+          "action": "flag_creation",
+          "flags": {
+            "AmountOutlier": "Amount > 100000",
+            "TransactionType": "IF Amount > 5000 THEN 'High Value' ELSE IF Amount > 1000 THEN 'Medium Value' ELSE 'Low Value'"
+          }
+        }
+      ]
+    }
+  },
+  "validation_rules": {
+    "pre_load_validation": [
+      "File exists and is readable",
+      "File encoding is UTF-8",
+      "File is not empty"
+    ],
+    "post_load_validation": [
+      "All expected columns present",
+      "Column count matches",
+      "No fully empty rows"
+    ],
+    "post_transformation_validation": [
+      "Row count >= expected minimum",
+      "No unexpected NULL values in critical fields",
+      "Data types are correct",
+      "Quality score >= 80%"
+    ]
+  }
+}
